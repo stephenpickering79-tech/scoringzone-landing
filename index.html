@@ -301,27 +301,40 @@
                     <div class="hc-phone" id="hc-phone">
                         <img class="hc-screen is-active" src="app-screens/hero/hero-1-home-plan.webp"
                              alt="The Scoring Zone home screen showing a 3 short game handicap and a short game practice plan"
-                             width="760" height="1560" decoding="async"
-                             data-callout="Your short game handicap" data-place="tl">
+                             width="760" height="1560" decoding="async">
                         <img class="hc-screen" src="app-screens/hero/hero-2-clock-drill.webp"
                              alt="How to play the Clock Drill: eight balls in a circle four feet from the hole, holed in order"
-                             width="760" height="1560" loading="lazy" decoding="async"
-                             data-callout="Putting drills with a score" data-place="br">
+                             width="760" height="1560" loading="lazy" decoding="async">
                         <img class="hc-screen" src="app-screens/hero/hero-3-bump-and-run.webp"
                              alt="How to play Bump and Run Plus: ten shots from 30 yards, landed short of the green"
-                             width="760" height="1560" loading="lazy" decoding="async"
-                             data-callout="Chipping drills with real targets" data-place="tl">
+                             width="760" height="1560" loading="lazy" decoding="async">
                         <img class="hc-screen" src="app-screens/hero/hero-4-record-round.webp"
                              alt="Recording a round hole by hole: score, approach miss, putts, bunkers and penalties"
-                             width="760" height="1560" loading="lazy" decoding="async"
-                             data-callout="Track every hole you play" data-place="br">
+                             width="760" height="1560" loading="lazy" decoding="async">
                         <img class="hc-screen" src="app-screens/hero/hero-5-strokes-gained.webp"
                              alt="The stats screen showing strokes gained per round against an under-5 handicap benchmark"
-                             width="760" height="1560" loading="lazy" decoding="async"
-                             data-callout="See where your strokes are hiding" data-place="tl">
+                             width="760" height="1560" loading="lazy" decoding="async">
                     </div>
-                    <span class="hc-callout" data-place="tl" id="hc-callout-tl"></span>
-                    <span class="hc-callout" data-place="br" id="hc-callout-br"></span>
+                    <div class="hc-tag hc-tag--purple" data-place="tl" aria-hidden="true">
+                        <span class="hc-tag-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/></svg></span>
+                        <span class="hc-tag-text"><span class="hc-tag-eyebrow">Short game</span><span class="hc-tag-title">Your handicap</span><span class="hc-tag-sub">See it move every week</span></span>
+                    </div>
+                    <div class="hc-tag hc-tag--yellow" data-place="br" aria-hidden="true">
+                        <span class="hc-tag-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M12 3l6 2.5L12 8"/><ellipse cx="12" cy="18" rx="7" ry="2.5"/></svg></span>
+                        <span class="hc-tag-text"><span class="hc-tag-eyebrow">Short game</span><span class="hc-tag-title">Putting drills</span><span class="hc-tag-sub">Hole out under pressure</span></span>
+                    </div>
+                    <div class="hc-tag hc-tag--orange" data-place="tl" aria-hidden="true">
+                        <span class="hc-tag-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+                        <span class="hc-tag-text"><span class="hc-tag-eyebrow">Short game</span><span class="hc-tag-title">Chipping drills</span><span class="hc-tag-sub">Practise to real targets</span></span>
+                    </div>
+                    <div class="hc-tag hc-tag--green" data-place="br" aria-hidden="true">
+                        <span class="hc-tag-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg></span>
+                        <span class="hc-tag-text"><span class="hc-tag-eyebrow">Round tracking</span><span class="hc-tag-title">Track every hole</span><span class="hc-tag-sub">Score, putts and penalties</span></span>
+                    </div>
+                    <div class="hc-tag hc-tag--blue" data-place="tl" aria-hidden="true">
+                        <span class="hc-tag-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></span>
+                        <span class="hc-tag-text"><span class="hc-tag-eyebrow">Stats</span><span class="hc-tag-title">Strokes gained</span><span class="hc-tag-sub">Find your hidden strokes</span></span>
+                    </div>
                 </div>
 
             </div>
@@ -1643,31 +1656,21 @@
         var phone = document.getElementById('hc-phone');
         if (!phone) return;
         var screens = [].slice.call(phone.querySelectorAll('.hc-screen'));
-        var callouts = {
-            tl: document.getElementById('hc-callout-tl'),
-            br: document.getElementById('hc-callout-br')
-        };
+        // One tag per screen, in the same order; the tag follows the active screen.
+        var tags = [].slice.call(document.querySelectorAll('.hc-stage .hc-tag'));
         if (screens.length < 2) return;
 
         var SWAP_MS = 320;          // matches the outgoing screen's fade-out
-        var calloutTimer = null;
+        var tagTimer = null;
 
         function paintCallout(screen, immediate) {
-            var place = screen.getAttribute('data-place');
-            var text = screen.getAttribute('data-callout');
-            function show() {
-                Object.keys(callouts).forEach(function (k) {
-                    var el = callouts[k];
-                    if (k === place) { el.textContent = text; el.classList.add('is-shown'); }
-                    else { el.classList.remove('is-shown'); }
-                });
-            }
+            var idx = screens.indexOf(screen);
+            function show() { tags.forEach(function (t, k) { t.classList.toggle('is-shown', k === idx); }); }
             if (immediate) { show(); return; }
-            // Hide first, then relabel once the new screen is actually on screen —
-            // otherwise the label describes a screen the visitor cannot see yet.
-            Object.keys(callouts).forEach(function (k) { callouts[k].classList.remove('is-shown'); });
-            clearTimeout(calloutTimer);
-            calloutTimer = setTimeout(show, SWAP_MS);
+            // Hide first, then show the new tag once its screen is actually visible.
+            tags.forEach(function (t) { t.classList.remove('is-shown'); });
+            clearTimeout(tagTimer);
+            tagTimer = setTimeout(show, SWAP_MS);
         }
         paintCallout(screens[0], true);
 

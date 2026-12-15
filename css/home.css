@@ -1641,33 +1641,47 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
         /* First frame holds layout height; the rest stack on top of it */
         .hc-screen:first-child { position: relative; }
 
-        /* Callout chips pinned to the screen */
-        .hc-callout {
+        /* Feature tags pinned beside the phone: icon tile, label, title, one line.
+           One per screen; the active screen's tag is shown. */
+        .hc-tag {
             position: absolute;
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 9px 14px;
-            border-radius: 10px;
-            background: rgba(8,12,9,0.94);
-            backdrop-filter: blur(8px);
-            font-family: var(--font-mono);
-            font-size: 0.68rem; font-weight: 500;
-            letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--text);
-            white-space: nowrap;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 218px; box-sizing: border-box;
+            display: flex; align-items: center; gap: 11px;
+            padding: 11px 14px 11px 11px;
+            border-radius: 14px;
+            background: rgba(14,19,16,0.78);
+            border: 1px solid rgba(255,255,255,0.10);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            font-family: var(--font-body);
+            text-align: left;
             opacity: 0;
             transform: translateY(6px);
             transition: opacity .3s ease, transform .3s ease;
             pointer-events: none;
             z-index: 3;
+            --tag-icon: #5EC269; --tag-soft: rgba(94,194,105,0.16);
         }
-        .hc-callout.is-shown { opacity: 1; transform: none; }
-        .hc-callout::before {
-            content: ""; width: 6px; height: 6px; border-radius: 50%;
-            background: var(--green); box-shadow: 0 0 8px var(--green-glow); flex: none;
+        .hc-tag.is-shown { opacity: 1; transform: none; }
+        .hc-tag--purple { --tag-icon: #A98BF5; --tag-soft: rgba(169,139,245,0.16); }
+        .hc-tag--yellow { --tag-icon: #F2C14E; --tag-soft: rgba(242,193,78,0.16); }
+        .hc-tag--orange { --tag-icon: #F5A04A; --tag-soft: rgba(245,160,74,0.16); }
+        .hc-tag--green  { --tag-icon: #5EC269; --tag-soft: rgba(94,194,105,0.16); }
+        .hc-tag--blue   { --tag-icon: #5AA9F5; --tag-soft: rgba(90,169,245,0.16); }
+        .hc-tag-icon {
+            flex: none; width: 35px; height: 35px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--tag-soft); color: var(--tag-icon);
         }
-        .hc-callout[data-place="tl"] { top: 13%;  left: 0; }
-        .hc-callout[data-place="br"] { bottom: 17%; right: 0; }
+        .hc-tag-icon svg { width: 19px; height: 19px; }
+        .hc-tag-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .hc-tag-eyebrow { font-size: 9.6px; font-weight: 500; letter-spacing: 0.02em; color: #5EC269; line-height: 1.3; }
+        .hc-tag-title { font-size: 14.4px; font-weight: 600; line-height: 1.2; color: #F4F7F4; }
+        .hc-tag-sub { font-size: 11.2px; font-weight: 400; line-height: 1.3; color: #B4BDB6; }
+        /* Measured from the phone's centre (half its 239px width), so each tag
+           only overlaps the phone's edge, as in the design. */
+        .hc-tag[data-place="tl"] { top: 13%;    right: calc(50% + 120px - 45px); }
+        .hc-tag[data-place="br"] { bottom: 17%; left:  calc(50% + 120px - 45px); }
 
         /* ============================ Responsive ============================ */
         @media (max-width: 1024px) {
@@ -1692,8 +1706,6 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
             .hc-meta { justify-content: center; }
             .hc-stat--qr { margin-left: 0; }
             .hc-stage { min-height: 0; order: 2; }
-            .hc-callout[data-place="tl"] { left: 2%; }
-            .hc-callout[data-place="br"] { right: 2%; }
         }
 
         @media (max-width: 640px) {
@@ -1720,7 +1732,7 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
             .hc-btn-ios { justify-content: center; width: 100%; }
             .hc-btn-web { justify-content: center; width: 100%; }
             .hc-phone { max-width: 177px; }
-            .hc-callout { display: none; }   /* too cramped to read beside a 260px phone */
+            .hc-tag { display: none; }   /* too cramped to read beside a 260px phone */
             .hc-stat--qr { display: none; }  /* you cannot scan the phone you are holding */
             .hc-meta { justify-content: center; gap: 30px; padding-top: 22px; }
             .hc-stat { align-items: center; text-align: center; }
@@ -1728,7 +1740,8 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
 
         @media (prefers-reduced-motion: reduce) {
             .hc-screen { transition: none; }
-            .hc-callout { transition: none; opacity: 1; transform: none; }
+            .hc-tag { transition: none; }
+            .hc-tag.is-shown { opacity: 1; transform: none; }
         }
 
 /* ══════════════════════════════════════════════════════════════════
