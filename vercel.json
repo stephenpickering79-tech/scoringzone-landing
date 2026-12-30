@@ -182,6 +182,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/best-app-to-improve-putting",
+      "destination": "/blog/best-putting-apps-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-app-to-improve-putting.html",
+      "destination": "/blog/best-putting-apps-2026",
+      "permanent": true
+    },
+    {
       "source": "/blog/best-putting-app-for-iphone",
       "destination": "/blog/best-putting-apps-2026",
       "permanent": true
