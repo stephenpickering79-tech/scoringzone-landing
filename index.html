@@ -92,6 +92,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Mono:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <!-- Only the ten characters of the "> TAKE TOUR" tag: under 8 KB -->
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@800&text=%3E%20TAKEOURYGIN&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="video/pebble-beach-poster.webp" fetchpriority="high">
     <link rel="stylesheet" href="css/shared.css">
     <link rel="stylesheet" href="css/home.css">
@@ -297,7 +299,7 @@
                             <div class="tr" id="tr" role="group" aria-label="Interactive tour of the Scoring Zone app" hidden>
                                 <div class="tr-invite">
                                     <span class="tr-badge">Interactive</span>
-                                    <button type="button" class="tr-go">Take the tour</button>
+                                    <button type="button" class="sz-tour-terminal tr-go" aria-label="Take the tour"><span>Take tour</span></button>
                                 </div>
                                 <div class="tr-veil" id="tr-veil" hidden></div>
                                 <div class="tr-sheet" id="tr-sheet" role="dialog" aria-labelledby="tr-sheet-title" hidden>
@@ -321,7 +323,7 @@
                                 <svg class="i-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg>
                             </button>
                         </div>
-                        <button type="button" class="tr-start" id="tr-start">Take the tour</button>
+                        <button type="button" class="sz-tour-terminal tr-start" id="tr-start" aria-label="Take the tour"><span>Take tour</span></button>
                         <p class="tr-cap" id="tr-cap"></p>
                     </div>
                 </div>

@@ -314,7 +314,7 @@
                 box.insertBefore(tr, $('tr-full-top').nextSibling); box.showModal(); document.documentElement.classList.add('tr-lock'); fit();
                 history.pushState({ szTour: 1 }, '');
             }
-        }, function () { startBtn.textContent = 'The tour did not load. Try again'; });
+        }, function () { startBtn.firstElementChild.textContent = 'Try again'; });
     }
     function leaveFull(fromHistory) {
         if (!box.open) return;
