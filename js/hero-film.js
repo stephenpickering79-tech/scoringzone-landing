@@ -125,7 +125,7 @@
             bar.textContent = '';
             if (s.bar) { var b = r[1].cloneNode(); b.style.height = (935 - s.barTop) + 'px'; bar.appendChild(b); s.hot.forEach(function (h) { if (h[5]) hot(bar, h, s.barTop); }); }
             bar.hidden = !s.bar; place();
-            if (s.sheet) pg.scrollTop = 9999;
+            if (s.sheet) pg.scrollTop = s.hot[0][1] - 72;      // a short screen starts at the sheet's own heading
             pg.classList.toggle('is-still', id === 'home');      // Home does not scroll
             /* The drill's own animations, each over its still picture; they play while they are in view */
             (s.vid || []).forEach(function (c) {
@@ -201,7 +201,7 @@
         var home = cur === 'home', b = home && [].filter.call(bar.querySelectorAll('.tr-hot'), function (x) { return x._to === 'drills'; })[0];
         if (home && !b) return;
         spot = el('div', 'tr-spot' + (home ? ' is-round' : ''), home ? app : page.firstChild);
-        var q = home ? [184, b.offsetTop + bar.offsetTop + 5, 62, 62] : [10, 250, 410, 419];
+        var q = home ? [184, b.offsetTop + bar.offsetTop + 5, 62, 62] : [10, 250, 410, Math.min(419, high - 380)];      // never over the tab bar
         spot.style.cssText = 'left:' + q[0] + 'px;top:' + q[1] + 'px;width:' + q[2] + 'px;height:' + q[3] + 'px';
         el('span', '', spot).textContent = home ? 'Tap Practice' : 'Pick a skill';
     }
@@ -311,7 +311,8 @@
         loadTour().then(function () {
             startRun(from); setMode('live');
             if (small.matches && box.showModal) {
-                box.insertBefore(tr, $('tr-full-top').nextSibling); box.showModal(); document.documentElement.classList.add('tr-lock'); fit();
+                box.insertBefore(tr, $('tr-full-top').nextSibling); box.showModal(); if (page) page.focus({ preventScroll: true });      // else Safari rings the first button
+                document.documentElement.classList.add('tr-lock'); fit();
                 history.pushState({ szTour: 1 }, '');
             }
         }, function () { startBtn.firstElementChild.textContent = 'Try again'; });

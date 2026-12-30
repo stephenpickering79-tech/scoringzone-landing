@@ -847,20 +847,21 @@
           <p class="sz-reel-lede">Scored Drills, Pressure Tests, Real Stats, Elite Mode and Sim Lab. All in one app.</p>
           <ul class="sz-reel-nav" id="reel-nav" role="tablist" aria-label="Choose an app screen">
             <li class="is-current"><button type="button" role="tab" aria-selected="true" aria-controls="reel-slide-1" id="reel-tab-1">Short Game Handicap</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-2" id="reel-tab-2">Practice Hub</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-3" id="reel-tab-3">Next Up</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-4" id="reel-tab-4">Challenges</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-5" id="reel-tab-5">Stats</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-6" id="reel-tab-6">Rounds</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-7" id="reel-tab-7">Putting Test</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-8" id="reel-tab-8">Sim Lab</button></li>
-            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-9" id="reel-tab-9">Practice Assistant</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-2" id="reel-tab-2">Pick a Skill</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-3" id="reel-tab-3">Putting Drills</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-4" id="reel-tab-4">How to Play</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-5" id="reel-tab-5">Tests</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-6" id="reel-tab-6">Putting Test</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-7" id="reel-tab-7">Skill Breakdown</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-8" id="reel-tab-8">Round Stats</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-9" id="reel-tab-9">Sim Lab</button></li>
+            <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="reel-slide-10" id="reel-tab-10">Practice Assistant</button></li>
           </ul>
           <div class="sz-reel-meter">
-            <span class="sz-reel-count"><span class="sr-only">Screen </span><span id="reel-count">01</span> <span>/ 09</span></span>
+            <span class="sz-reel-count"><span class="sr-only">Screen </span><span id="reel-count">01</span> <span>/ 10</span></span>
             <div class="sz-reel-track"><div class="sz-reel-fill" id="reel-fill"></div></div>
-            <!-- Phones only (see home.css): the strip is draggable, but with
-                 no cursor and no scrollbar there was nothing saying so. -->
+            <!-- Left, right and pause. The strip can also be dragged, swiped, or moved
+                 sideways on a trackpad. -->
             <div class="sz-reel-arrows">
               <button type="button" class="sz-reel-arrow" data-reel-prev aria-label="Previous screen">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -868,21 +869,26 @@
               <button type="button" class="sz-reel-arrow" data-reel-next aria-label="Next screen">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
               </button>
+              <button type="button" class="sz-reel-arrow" data-reel-pause aria-label="Pause">
+                <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.6" height="12" rx="1"/><rect x="13.4" y="6" width="3.6" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.2v11.6a.7.7 0 0 0 1.1.6l8.6-5.8a.7.7 0 0 0 0-1.2l-8.6-5.8a.7.7 0 0 0-1.1.6z"/></svg>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="sz-reel-stage">
           <ul class="sz-reel-rail" id="reel-rail" aria-live="off">
-            <li class="is-active" id="reel-slide-1" role="tabpanel" aria-labelledby="reel-tab-1"><img src="app-screens/1.0.11/sz-1011-home.webp" alt="Scoring Zone home screen showing a 2.5 short game handicap over a sunset fairway" width="823" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-2" role="tabpanel" aria-labelledby="reel-tab-2"><img src="app-screens/1.0.11/sz-1011-hub.webp" alt="Practice hub dial reading a 2.5 short game handicap, 12.5 strokes under benchmark" width="811" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-3" role="tabpanel" aria-labelledby="reel-tab-3"><img src="app-screens/1.0.11/sz-1011-nextup.webp" alt="Next Up screen recommending the Ultimate Shortgame Test, a 65 shot assessment" width="827" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-4" role="tabpanel" aria-labelledby="reel-tab-4"><img src="app-screens/1.0.11/sz-1011-challenges.webp" alt="Chipping challenge list with XP rewards and a target score beside every drill" width="811" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-5" role="tabpanel" aria-labelledby="reel-tab-5"><img src="app-screens/1.0.11/sz-1011-stats.webp" alt="Stats screen breaking strokes gained down by category across the last nine rounds" width="830" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-6" role="tabpanel" aria-labelledby="reel-tab-6"><img src="app-screens/1.0.11/sz-1011-rounds.webp" alt="Hole by hole scorecard entry with approach result, putts and first putt distance" width="802" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-7" role="tabpanel" aria-labelledby="reel-tab-7"><img src="app-screens/1.0.11/sz-1011-putting.webp" alt="Ultimate Putting Test intro with short, medium and long putt sections" width="808" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-8" role="tabpanel" aria-labelledby="reel-tab-8"><img src="app-screens/1.0.11/sz-1011-sim.webp" alt="Sim Lab simulator tests including the Dial In 20 distance control test" width="812" height="1700" loading="lazy" decoding="async"></li>
-            <li id="reel-slide-9" role="tabpanel" aria-labelledby="reel-tab-9"><img src="app-screens/1.0.11/sz-1011-assist.webp" alt="Practice Assistant showing structured practice plans and the wedge clock system" width="818" height="1700" loading="lazy" decoding="async"></li>
+            <li class="is-active" id="reel-slide-1" role="tabpanel" aria-labelledby="reel-tab-1"><img src="app-screens/iphone-17/home.webp" alt="Scoring Zone home screen with a 10.8 short game handicap, level and XP" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-2" role="tabpanel" aria-labelledby="reel-tab-2"><img src="app-screens/iphone-17/pick-a-skill.webp" alt="Practice screen with four skills, putting, chipping, short wedges and distance wedges, each with its own handicap" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-3" role="tabpanel" aria-labelledby="reel-tab-3"><img src="app-screens/iphone-17/putting-drills.webp" alt="List of putting drills with best scores, XP and playing time" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-4" role="tabpanel" aria-labelledby="reel-tab-4"><img src="app-screens/iphone-17/how-to-play.webp" alt="How to play the Clock Drill, step by step with pictures" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-5" role="tabpanel" aria-labelledby="reel-tab-5"><img src="app-screens/iphone-17/tests.webp" alt="Tests screen with a dial reading a 10.8 short game handicap, 7.2 strokes better than the benchmark" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-6" role="tabpanel" aria-labelledby="reel-tab-6"><img src="app-screens/iphone-17/putting-test.webp" alt="Ultimate Putting Test with short, medium, long and lag putt sections" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-7" role="tabpanel" aria-labelledby="reel-tab-7"><img src="app-screens/iphone-17/skill-breakdown.webp" alt="Short game stats scoring four skills against a benchmark, with chipping marked as the one to work on" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-8" role="tabpanel" aria-labelledby="reel-tab-8"><img src="app-screens/iphone-17/round-stats.webp" alt="Round stats with strokes gained off the tee, on approach, around the green and putting" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-9" role="tabpanel" aria-labelledby="reel-tab-9"><img src="app-screens/iphone-17/sim-lab.webp" alt="Sim Lab tests for launch monitors and simulators, including the Dial-In 20" width="827" height="1700" loading="lazy" decoding="async"></li>
+            <li id="reel-slide-10" role="tabpanel" aria-labelledby="reel-tab-10"><img src="app-screens/iphone-17/assistant.webp" alt="Practice Assistant with practice notes, structured practice and the wedge clock system" width="827" height="1700" loading="lazy" decoding="async"></li>
           </ul>
         </div>
       </div>
@@ -1394,7 +1400,7 @@
       var wrapTimer = null;
       var startedAt = 0;
       var remaining = DWELL;
-      var paused = { focus: false, hidden: false, offscreen: true, drag: false };
+      var paused = { focus: false, hidden: false, offscreen: true, drag: false, user: false };
 
       section.classList.add('is-live');
 
@@ -1411,20 +1417,10 @@
       });
       var slides = Array.prototype.slice.call(rail.children);
 
-      // Hovering is read two ways, because neither is reliable alone: enter/leave pairs
-      // get missed when the strip glides out from under a stationary cursor, and :hover
-      // can lag a frame behind. Either one saying "pointer is here" stops the reel.
-      var hoverLatch = false;
-      var canHover = window.matchMedia('(hover: hover)');
-      function hovering() {
-        // Touch screens can leave :hover stuck on the last thing tapped, which would
-        // stall the reel for good. Only a real pointer gets to hold it.
-        if (!canHover.matches) return false;
-        try { return section.matches(':hover'); } catch (e) { return false; }
-      }
+      // The reel keeps moving under the mouse: the section fills the screen, so stopping on
+      // hover meant it hardly ever moved. The pause button is there for anyone who wants it still.
       function isPaused() {
-        return reduced.matches || hoverLatch || hovering() || paused.focus ||
-               paused.hidden || paused.offscreen || paused.drag;
+        return reduced.matches || paused.focus || paused.hidden || paused.offscreen || paused.drag || paused.user;
       }
 
       // The active screen sits in the gate at the left of the stage; the rest trail off right.
@@ -1508,15 +1504,9 @@
         armFill(remaining);
         timer = setTimeout(function () {
           timer = null;
-          // Backstop: never advance out from under a pointer, whatever the events said
           if (isPaused()) { remaining = DWELL; freezeFill(); return; }
           go(pos + 1);
         }, remaining);
-      }
-
-      // Start or stop to match the current state, without restarting a healthy dwell
-      function sync() {
-        if (isPaused()) { hold(); } else if (!timer) { run(); }
       }
 
       function hold() {
@@ -1571,32 +1561,38 @@
         if (e.key === 'End') { e.preventDefault(); goTo(N - 1, true, true); }
       });
 
-      // Pause whenever the visitor is reading rather than watching
-      function pauseOn(key, el, onEvt, offEvt) {
-        el.addEventListener(onEvt, function () { paused[key] = true; hold(); });
-        el.addEventListener(offEvt, function () { paused[key] = false; run(); });
-      }
-      pauseOn('focus', section, 'focusin', 'focusout');
-
-      function setHover(on) {
-        if (hoverLatch === on) return;
-        hoverLatch = on;
-        sync();
-      }
-      // Mouse only: a tap must not latch the reel paused on a touch screen
-      ['pointerenter', 'pointerover'].forEach(function (evt) {
-        section.addEventListener(evt, function (e) {
-          if (e.pointerType === 'mouse') { setHover(true); }
-        }, { passive: true });
+      // Someone moving through it with the keyboard holds it still. A mouse click also leaves
+      // focus on the button, and that must not stop the reel for good.
+      section.addEventListener('focusin', function (e) {
+        var keys = true;
+        try { keys = e.target.matches(':focus-visible'); } catch (err) {}
+        if (keys && !e.target.hasAttribute('data-reel-pause')) { paused.focus = true; hold(); }
       });
-      section.addEventListener('pointerleave', function (e) {
-        if (e.pointerType === 'mouse') { setHover(false); }
-      }, { passive: true });
-      // Watchdog: any mouse movement re-reads the truth, so the latch cannot stick
-      document.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        setHover(section.contains(e.target) || hovering());
-      }, { passive: true });
+      section.addEventListener('focusout', function () { if (paused.focus) { paused.focus = false; run(); } });
+
+      var pauseBtn = section.querySelector('[data-reel-pause]');
+      if (pauseBtn) pauseBtn.addEventListener('click', function () {
+        paused.user = !paused.user;
+        section.classList.toggle('is-paused', paused.user);
+        pauseBtn.setAttribute('aria-label', paused.user ? 'Play' : 'Pause');
+        if (paused.user) { hold(); } else { run(); }
+      });
+
+      // A sideways swipe on a trackpad steps one screen; the rest of that swipe is ignored
+      var wheelSum = 0, wheelAt = 0, wheelLock = 0;
+      rail.parentNode.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        var now = Date.now();
+        if (now - wheelAt > 160) { wheelSum = 0; if (now > wheelLock) { wheelLock = 0; } }
+        wheelAt = now;
+        if (wheelLock) return;
+        wheelSum += e.deltaX;
+        if (Math.abs(wheelSum) > 40) { wheelLock = now + 450; go(pos + (wheelSum > 0 ? 1 : -1)); wheelSum = 0; }
+      }, { passive: false });
+      // Otherwise the browser picks the picture up and the drag never happens
+      rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
       document.addEventListener('visibilitychange', function () {
         paused.hidden = document.hidden;
         if (document.hidden) { hold(); } else { run(); }

@@ -2764,7 +2764,11 @@ html:not(.hp-js) .sz-reel-fade, .sz-reel:not(.is-live) .sz-reel-fade { display: 
    could be moved by hand. These sit in the meter row beside the
    counter. Hidden by default; the phone block below turns them on.
    ══════════════════════════════════════════════════════════════════ */
-.sz-reel-arrows { display: none; gap: 8px; margin-left: auto; }
+.sz-reel-arrows { display: flex; gap: 8px; margin-left: auto; }
+.sz-reel-arrow .i-play, .sz-reel.is-paused .sz-reel-arrow .i-pause { display: none; }
+.sz-reel.is-paused .sz-reel-arrow .i-play { display: block; }
+.sz-reel.is-live .sz-reel-stage { cursor: grab; }
+.sz-reel-rail img { -webkit-user-drag: none; user-select: none; }
 .sz-reel-arrow {
   display: inline-flex;
   align-items: center;
@@ -2817,7 +2821,6 @@ html:not(.hp-js) .sz-reel-fade, .sz-reel:not(.is-live) .sz-reel-fade { display: 
   /* 10% off: min(62vh, 460px) -> min(55.8vh, 414px) */
   .sz-reel-rail img { height: min(55.8vh, 414px); }
 
-  .sz-reel-arrows { display: flex; }
 }
 
 /* Badge row layout, lifted out of the element's style attribute so the
