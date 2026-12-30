@@ -245,7 +245,7 @@
           points(v) +
           '<div class="szad-rating">' +
             '<span class="szad-stars" role="img" aria-label="Rated 5 out of 5 on the App Store">' + stars + '</span>' +
-            '<span>5.0 on the App Store</span>' +
+            '<span>4.9 on the App Store</span>' +
           '</div>' +
           actions(v) +
           brand() +

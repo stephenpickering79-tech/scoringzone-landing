@@ -1384,7 +1384,7 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
            category default of a stock golf photo behind a slogan.
 
            Everything scoped under .hp-hero-c. Tokens from shared.css.
-           No background video: the product is the only image.
+           The film on the phone is the only thing that moves.
            ============================================================ */
 
         .hp-hero-c {
@@ -1429,9 +1429,7 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
         .hp-hero-c .hero-content {
             grid-template-columns: 1fr 0.8fr;
             gap: 48px;
-            /* The copy column ends on the phone's bottom edge, so the proof strip
-               and the device close the composition on one line. */
-            align-items: end;
+            align-items: center;
         }
         .hp-hero-c .hero-content > div { min-width: 0; }
 
@@ -1458,7 +1456,7 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
         .hp-hero-c .hc-offer { margin-bottom: 20px; }
 
         .hp-hero-c h1 {
-            font-size: clamp(2.6rem, 4vw, 3.25rem);
+            font-size: clamp(2.6rem, 4.5vw, 4rem);
             text-wrap: balance;
             margin: 0 0 18px;
             text-shadow: 0 2px 18px rgba(0,0,0,0.55);
@@ -1614,74 +1612,202 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
             color: rgba(240,253,244,0.6);
         }
 
-        /* ---- The product: one real screen, large ---- */
+        /* ---- The product: the app film on an iPhone 17 ---- */
         .hc-stage {
             position: relative;
             display: flex; align-items: center; justify-content: center;
-            min-height: 470px;
         }
-
+        /* The frame's own box (439.6 x 903.4 pt); the screen sits inside it by percentage,
+           so the two stay locked together at any size. */
         .hc-phone {
             position: relative;
-            width: 100%; max-width: 239px;
-            filter: drop-shadow(0 34px 60px rgba(0,0,0,0.62));
+            width: 100%; max-width: 253px;
+            aspect-ratio: 439.6 / 903.4;
         }
-        .hc-screen {
-            position: absolute; inset: 0;
-            display: block;            /* kills the inline baseline gap under the in-flow frame */
-            width: 100%; height: 100%;
-            object-fit: contain;
-            opacity: 0;
-            /* Sequential swap, not a true cross-fade: the outgoing screen clears
-               first, then the incoming one arrives. Overlapping them ghosts one
-               dark screen through the other. */
-            transition: opacity .32s ease;
+        .hc-film {
+            position: absolute; left: 4.277%; top: 1.627%;
+            width: 91.447%; height: 96.746%;
+            border-radius: 15.42% / 7.09%;
+            overflow: hidden; isolation: isolate;
+            background: #0b120e;
+            /* A static shadow on the box: a filter here would be redrawn on every video frame. */
+            box-shadow: 0 34px 70px 6px rgba(0,0,0,0.6);
         }
-        .hc-screen.is-active { opacity: 1; transition: opacity .45s ease .3s; }
-        /* First frame holds layout height; the rest stack on top of it */
-        .hc-screen:first-child { position: relative; }
+        .hc-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .hc-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-        /* Feature tags pinned beside the phone: icon tile, label, title, one line.
-           One per screen; the active screen's tag is shown. */
-        .hc-tag {
-            position: absolute;
-            width: 218px; box-sizing: border-box;
-            display: flex; align-items: center; gap: 11px;
-            padding: 11px 14px 11px 11px;
-            border-radius: 14px;
-            background: rgba(14,19,16,0.78);
-            border: 1px solid rgba(255,255,255,0.10);
-            box-shadow: 0 10px 26px rgba(0,0,0,0.35);
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            font-family: var(--font-body);
-            text-align: left;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity .3s ease, transform .3s ease;
-            pointer-events: none;
-            z-index: 3;
-            --tag-icon: #5EC269; --tag-soft: rgba(94,194,105,0.16);
+        .hc-film-ctrls {
+            position: absolute; left: 100%; bottom: 7%;
+            margin-left: 16px;
+            display: flex; flex-direction: column; gap: 10px;
         }
-        .hc-tag.is-shown { opacity: 1; transform: none; }
-        .hc-tag--purple { --tag-icon: #A98BF5; --tag-soft: rgba(169,139,245,0.16); }
-        .hc-tag--yellow { --tag-icon: #F2C14E; --tag-soft: rgba(242,193,78,0.16); }
-        .hc-tag--orange { --tag-icon: #F5A04A; --tag-soft: rgba(245,160,74,0.16); }
-        .hc-tag--green  { --tag-icon: #5EC269; --tag-soft: rgba(94,194,105,0.16); }
-        .hc-tag--blue   { --tag-icon: #5AA9F5; --tag-soft: rgba(90,169,245,0.16); }
-        .hc-tag-icon {
-            flex: none; width: 35px; height: 35px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--tag-soft); color: var(--tag-icon);
+        .hc-film-btn {
+            display: grid; place-items: center;
+            width: 46px; height: 46px; padding: 0;
+            border: 1px solid rgba(255,255,255,0.22); border-radius: 50%;
+            background: rgba(6,11,8,0.72); color: var(--text);
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease, transform .16s var(--ease-out);
         }
-        .hc-tag-icon svg { width: 19px; height: 19px; }
-        .hc-tag-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-        .hc-tag-eyebrow { font-size: 9.6px; font-weight: 500; letter-spacing: 0.02em; color: #5EC269; line-height: 1.3; }
-        .hc-tag-title { font-size: 14.4px; font-weight: 600; line-height: 1.2; color: #F4F7F4; }
-        .hc-tag-sub { font-size: 11.2px; font-weight: 400; line-height: 1.3; color: #B4BDB6; }
-        /* Measured from the phone's centre (half its 239px width), so each tag
-           only overlaps the phone's edge, as in the design. */
-        .hc-tag[data-place="tl"] { top: 13%;    right: calc(50% + 120px - 45px); }
-        .hc-tag[data-place="br"] { bottom: 17%; left:  calc(50% + 120px - 45px); }
+        @media (hover: hover) and (pointer: fine) {
+            .hc-film-btn:hover { background: rgba(6,11,8,0.92); border-color: var(--green); }
+        }
+        .hc-film-btn:active { transform: scale(0.95); }
+        .hc-film-btn:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 3px; }
+        .hc-film-btn .i-pause, .hc-film-btn .i-on { display: none; }
+        .is-playing .i-pause, .has-sound .i-on { display: block; }
+        .is-playing .i-play, .has-sound .i-off { display: none; }
+        .hc-film-btn .i-again, .is-again .i-play { display: none; }
+        .is-again .i-again { display: block; }
+        .hc-stage:not([data-mode="film"]) #hc-film-sound { display: none; }
+
+        /* ---- The tour of the app, on the same screen once the film ends (js/hero-film.js) ---- */
+        .hc-bg-tour { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.2s ease; }
+        .hc-bg-tour.is-in { opacity: 1; }
+        .tr { position: absolute; inset: 0; overflow: hidden; background: #0a0b0e; }
+        .tr[hidden] { display: none; }
+        .tr-app { position: absolute; left: 0; top: 0; width: 430px; transform-origin: 0 0; text-align: left; }      /* the app's own width; the script scales it to fit */
+        .tr-layers, .tr-page { position: absolute; inset: 0; overflow: hidden; }
+        .tr-page { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: #0a0b0e; outline: none; }
+        .tr-page::-webkit-scrollbar { display: none; }
+        .tr-inner { position: relative; }
+        .tr-pic { position: absolute; left: 0; top: 0; width: 430px; max-width: none; display: block; }
+        .tr-bar { position: absolute; left: 0; width: 430px; }
+        .tr-bar[hidden] { display: none; }
+        .tr-bar img { width: 430px; max-width: none; display: block; }
+        .tr-status { position: absolute; left: 0; top: 0; width: 430px; max-width: none; pointer-events: none; }
+        /* The app blurs what passes behind its clock and tab bar; here a plain dark base does that job. */
+        .tr-bar::before { content: ""; position: absolute; left: 0; bottom: 0; width: 430px; height: 110px; background: #0a0b0e; opacity: .9; }
+        .tr-bar img { position: relative; }
+        .tr-status { z-index: 1; }
+        .tr-app::after { content: ""; position: absolute; left: 0; top: 0; width: 430px; height: 74px; background: linear-gradient(180deg, #0a0b0e 72%, rgba(10,11,14,0)); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+        .tr-app.is-scrolled::after { opacity: 1; }
+        .tr-dot { z-index: 2; }
+        .tr-hot { position: absolute; padding: 0; border: 0; border-radius: 16px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .tr-hot:active { background: rgba(255,255,255,0.10); }
+        .tr-hot:focus-visible { outline: 3px solid var(--green-bright); outline-offset: 2px; }
+        .tr:not([data-mode="live"]) .tr-page { overflow: hidden; }
+        .is-hint .tr-hot:not(.is-shut) { animation: tr-hint .9s ease; }
+        @keyframes tr-hint { 25%, 55% { box-shadow: 0 0 0 3px rgba(74,222,128,0.85); background: rgba(74,222,128,0.14); } }
+        .tr-page.is-still { overflow: hidden !important; }
+        /* First steps: everything dims but the next thing to press */
+        .tr-spot { position: absolute; z-index: 2; border-radius: 26px; pointer-events: none; box-shadow: 0 0 0 3px var(--green-bright), 0 0 0 2000px rgba(4,8,6,0.58); }
+        .tr-spot.is-round { border-radius: 50%; }
+        .tr-spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--green-bright); animation: tr-ping 1.6s var(--ease-out) infinite; }
+        .tr-spot:not(.is-round)::after { animation-name: tr-ping-wide; }
+        .tr-spot span {
+            position: absolute; left: 50%; bottom: calc(100% + 16px); transform: translateX(-50%);
+            padding: 11px 20px; border-radius: 999px; background: #fff; color: #0b120e;
+            font: 700 22px/1.1 var(--font-body); white-space: nowrap;
+        }
+        .tr-spot span::after { content: ""; position: absolute; left: 50%; top: 100%; margin: -7px 0 0 -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); }
+        @keyframes tr-ping { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.75); opacity: 0; } }
+        @keyframes tr-ping-wide { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+        .tr-vid { position: absolute; display: block; object-fit: cover; border-radius: 12px; opacity: 0; pointer-events: none; }
+        .tr-vid.is-on { opacity: 1; }
+        /* The way out of a drill: green, pulsing, always top right */
+        .tr-out {
+            z-index: 2; border-radius: 50%;
+            background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306120b' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E") center / 24px no-repeat;
+        }
+        .tr-out[hidden] { display: none; }
+        .tr-out:active { background-color: var(--green-bright); }
+        .tr-out::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--green-bright); pointer-events: none; animation: tr-ping 1.6s var(--ease-out) infinite; }
+        /* A small padlock on Start, and only there */
+        .tr-hot.is-locked::after {
+            content: ""; position: absolute; right: 18px; top: 50%; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%;
+            background: #0b3d20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 17px no-repeat;
+        }
+        .tr-dot {
+            position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(255,255,255,0.34); border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+            transform: translate(300px, 700px); opacity: 0; pointer-events: none;
+            transition: transform .5s cubic-bezier(.4,0,.2,1), opacity .25s ease, background .15s ease;
+        }
+        .tr-dot.is-on { opacity: 1; }
+        .tr-dot.is-down { background: rgba(74,222,128,0.85); }
+
+        .tr-invite {
+            position: absolute; inset: auto 0 0; z-index: 2; padding: 90px 16px 15%;
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            background: linear-gradient(180deg, rgba(6,11,8,0), rgba(6,11,8,0.95) 38%);
+            cursor: pointer;
+        }
+        .tr:not([data-mode="invite"]) .tr-invite { display: none; }
+        .tr-badge { font: 600 0.84rem/1 var(--font-body); color: #fff; }
+        .tr-go {
+            min-height: 50px; padding: 0 26px; border: 0; border-radius: 999px;
+            background: var(--green); color: var(--bg);
+            font: 700 1.05rem/1 var(--font-body); cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(34,197,94,0.55); animation: tr-call 1.8s ease-out infinite;
+        }
+        @keyframes tr-call { 70%, 100% { box-shadow: 0 0 0 18px rgba(34,197,94,0); } }
+
+        .tr-cap {
+            position: absolute; left: 50%; top: 100%; transform: translateX(-50%); width: max-content; max-width: 420px;
+            margin: 14px 0 0; min-height: 44px; display: grid; place-items: center; text-align: center;
+            font: 600 1rem/1.35 var(--font-body); color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,0.8);
+        }
+        .tr-cap.is-in { animation: tr-say .35s var(--ease-out); }
+        @keyframes tr-say { from { opacity: 0; } }
+        /* Beside the phone from the first moment, so nobody has to sit through the film */
+        .tr-start {
+            position: absolute; right: calc(100% + 24px); top: 19%; white-space: nowrap;
+            min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px;
+            background: #fff; color: #0b120e; font: 700 1.02rem/1.15 var(--font-body); cursor: pointer;
+            box-shadow: 0 10px 34px rgba(0,0,0,0.4);
+            transition: background .2s ease, transform .16s var(--ease-out);
+        }
+        .tr-start::after { content: ""; position: absolute; left: calc(100% - 9px); top: 50%; width: 15px; height: 15px; margin-top: -7.5px; background: inherit; transform: rotate(45deg); border-radius: 0 3px 0 0; }
+        .tr-start:active { transform: scale(0.97); }
+        @media (hover: hover) and (pointer: fine) { .tr-start:hover { background: #d9f7e3; } .tr-go:hover { background: var(--green-bright); } }
+        .tr-start:focus-visible, .tr-go:focus-visible, .tr-exit:focus-visible, .tr-get:focus-visible, .tr-sheet-close:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 3px; }
+        .hc-stage[data-mode="film"] .tr-cap, .hc-stage[data-mode="invite"] .tr-start, .hc-stage[data-mode="live"] .tr-start { display: none; }
+        /* Narrow screens: phone on the left, its buttons in a column on the right */
+        @media (max-width: 760px) {
+            .hc-stage { padding-right: 112px; }
+            .hc-film-ctrls { width: 100px; margin-left: 12px; align-items: center; }
+            .tr-start { right: auto; left: 100%; top: 30%; margin-left: 12px; width: 100px; min-height: 64px; padding: 10px 8px; border-radius: 20px; white-space: normal; }
+            .tr-start::after { left: -6px; border-radius: 0 0 0 3px; }
+            .tr-cap { left: 0; transform: none; width: calc(100% + 112px); max-width: none; }
+        }
+
+        .tr-sheet {
+            position: absolute; inset: auto 0 0; z-index: 3; padding: 20px 16px 26px;
+            display: flex; flex-direction: column; gap: 10px; text-align: center;
+            background: #161a18; border-radius: 22px 22px 0 0; box-shadow: 0 -30px 90px 60px rgba(0,0,0,0.6);
+            animation: tr-up .3s var(--ease-out);
+        }
+        .tr-sheet[hidden], .tr-veil[hidden] { display: none; }
+        .tr-veil { position: absolute; inset: 0; z-index: 3; background: rgba(4,8,6,0.35); cursor: pointer; }
+        .tr-sheet::before { content: ""; align-self: center; width: 38px; height: 4px; margin: -8px 0 2px; border-radius: 999px; background: rgba(255,255,255,0.28); }
+        @keyframes tr-up { from { transform: translateY(100%); } }
+        .tr-sheet-title { margin: 0; font: 700 1.12rem/1.2 var(--font-body); color: #fff; }
+        .tr-sheet-text { margin: 0 0 4px; font: 400 0.92rem/1.4 var(--font-body); color: #c6d0c9; }
+        .tr-sheet .hc-btn-ios, .tr-sheet .hc-btn-web { justify-content: center; min-height: 48px; padding: 10px 14px; font-size: 1rem; }
+        .tr-sheet-close { min-height: 44px; border: 0; background: none; color: #c6d0c9; font: 600 0.92rem/1 var(--font-body); cursor: pointer; }
+
+        /* Larger screens: the phone grows while someone is using it */
+        @media (min-width: 641px) {
+            .hc-phone { transition: max-width .45s var(--ease-out); }
+            .hc-stage[data-mode="live"] .hc-phone { max-width: clamp(253px, calc((100vh - 176px) * 0.416), 318px); }
+        }
+        /* Phones: the visitor's own phone is the frame */
+        .tr-full { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0a0b0e; overflow: hidden; }
+        .tr-full::backdrop { background: #0a0b0e; }
+        .tr-lock { overflow: hidden; }
+        .tr-full-top {
+            position: absolute; inset: 0 0 auto; z-index: 4; height: 52px; padding: 0 12px;
+            display: flex; align-items: center; justify-content: space-between;
+            background: #0a0b0e; border-bottom: 1px solid rgba(255,255,255,0.09);
+        }
+        .tr-exit, .tr-get { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font: 600 0.95rem/1 var(--font-body); text-decoration: none; cursor: pointer; }
+        .tr-get { min-height: 36px; border-radius: 999px; background: var(--green); color: var(--bg); padding: 0 16px; }
+        .tr-full .tr-status { display: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .tr-go, .tr-spot::after, .tr-out::after, .tr-sheet, .tr-cap.is-in { animation: none; }
+            .hc-phone, .hc-bg-tour { transition: none; }
+        }
 
         /* ============================ Responsive ============================ */
         @media (max-width: 1024px) {
@@ -1705,7 +1831,8 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
             .hc-actions { align-items: center; }
             .hc-meta { justify-content: center; }
             .hc-stat--qr { margin-left: 0; }
-            .hc-stage { min-height: 0; order: 2; }
+            .hc-phone { margin-bottom: 62px; }      /* room for the line under the phone */
+            .hc-stage { order: 2; width: 100%; }   /* the phone's parts are all absolute: without a width it collapses */
         }
 
         @media (max-width: 640px) {
@@ -1731,17 +1858,10 @@ html.hp-js .hp-chips[data-hud] .hp-chip-reward.visible { opacity: 1; }
             .hc-actions-row { width: 100%; flex-direction: column; align-items: stretch; gap: 14px; }
             .hc-btn-ios { justify-content: center; width: 100%; }
             .hc-btn-web { justify-content: center; width: 100%; }
-            .hc-phone { max-width: 177px; }
-            .hc-tag { display: none; }   /* too cramped to read beside a 260px phone */
+            .hc-phone { max-width: 201px; }
             .hc-stat--qr { display: none; }  /* you cannot scan the phone you are holding */
             .hc-meta { justify-content: center; gap: 30px; padding-top: 22px; }
             .hc-stat { align-items: center; text-align: center; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .hc-screen { transition: none; }
-            .hc-tag { transition: none; }
-            .hc-tag.is-shown { opacity: 1; transform: none; }
         }
 
 /* ══════════════════════════════════════════════════════════════════
